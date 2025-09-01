@@ -9,6 +9,7 @@ import {
   uniqueIndex,
   varchar,
 } from 'drizzle-orm/pg-core';
+import { LineChart } from 'lucide-react';
 
 export const users = pgTable(
   'users',
@@ -127,3 +128,25 @@ export const threadFoldersRelations = relations(threadFolders, ({ one }) => ({
     references: [folders.id],
   }),
 }));
+
+// This Section is from LineChart beginning
+
+//import { pgTable, text, varchar } from 'drizzle-orm/pg-core';
+
+
+export const emailAccounts = pgTable('email_accounts', {
+  id: text('id').primaryKey(),
+  userId: text('user_id').notNull(),
+  email: varchar('email', { length: 255 }).notNull(),
+  imapHost: varchar('imap_host', { length: 255 }).notNull(),
+  imapPort: varchar('imap_port', { length: 10 }).notNull(),
+  imapUser: varchar('imap_user', { length: 255 }).notNull(),
+  imapPass: varchar('imap_pass', { length: 255 }).notNull(),
+  smtpHost: varchar('smtp_host', { length: 255 }).notNull(),
+  smtpPort: varchar('smtp_port', { length: 10 }).notNull(),
+  smtpUser: varchar('smtp_user', { length: 255 }).notNull(),
+  smtpPass: varchar('smtp_pass', { length: 255 }).notNull(),
+});
+
+// This Section is from LineChart end
+
